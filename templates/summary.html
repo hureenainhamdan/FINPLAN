@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Summary | FINPLAN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="app-page">
+
+<nav class="navbar">
+    <a href="{{ url_for('home') }}" class="logo">FIN<span>PLAN.</span></a>
+    <div class="nav-label">PERSONAL FINANCIAL ASSISTANT</div>
+</nav>
+
+<main class="form-container">
+
+    <div class="page-heading">
+        <p class="eyebrow">FINPLAN — YOUR ASSESSMENT</p>
+        <h1>Your money, <span>your next move.</span></h1>
+        <p>Here's a recap of your financial assessment.</p>
+    </div>
+
+    <section class="form-card">
+        <h2>Financial Information</h2>
+
+        <div class="summary-row">
+            <span>Monthly income</span>
+            <strong>RM{{ "{:,.2f}".format(finance.income) }}</strong>
+        </div>
+        <div class="summary-row">
+            <span>Essential expenses</span>
+            <strong>RM{{ "{:,.2f}".format(finance.needs) }}</strong>
+        </div>
+        <div class="summary-row">
+            <span>Non-essential expenses</span>
+            <strong>RM{{ "{:,.2f}".format(finance.wants) }}</strong>
+        </div>
+        <div class="summary-row">
+            <span>Monthly debt repayments</span>
+            <strong>RM{{ "{:,.2f}".format(finance.debt) }}</strong>
+        </div>
+        <div class="summary-row">
+            <span>Current savings</span>
+            <strong>RM{{ "{:,.2f}".format(finance.current_savings) }}</strong>
+        </div>
+        <div class="summary-row">
+            <span>Monthly savings</span>
+            <strong>RM{{ "{:,.2f}".format(finance.monthly_savings) }}</strong>
+        </div>
+    </section>
+
+    <section class="form-card">
+        <h2>Your Financial Concern</h2>
+
+        <div class="summary-row">
+            <span>Concern selected</span>
+            <strong>
+                {% if assessment.concern == "purchase" %}
+                    Purchase Decision
+                {% elif assessment.concern == "savings" %}
+                    Savings Goal
+                {% elif assessment.concern == "debt" %}
+                    Debt Decision
+                {% else %}
+                    Budget Assessment
+                {% endif %}
+            </strong>
+        </div>
+
+        {% if assessment.question %}
+        <div class="question-summary">
+            <small>Your question</small>
+            <p>{{ assessment.question }}</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <section class="recommendation-card">
+        <span class="result-label">YOUR FINPLAN RESULT</span>
+        <h2>{{ result.recommendation }}</h2>
+        <p>{{ result.explanation }}</p>
+    </section>
+
+    <div class="privacy-note">
+        This assessment is temporary. Starting a new assessment clears
+        the information stored in your current session.
+    </div>
+
+    <a href="{{ url_for('restart') }}" class="primary-button form-submit">
+        Finish & Start Again <span>→</span>
+    </a>
+
+</main>
+
+</body>
+</html>

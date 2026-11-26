@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Information | FINPLAN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="app-page">
+
+<nav class="navbar">
+    <a href="{{ url_for('home') }}" class="logo">FIN<span>PLAN.</span></a>
+    <div class="nav-label">PERSONAL FINANCIAL ASSISTANT</div>
+</nav>
+
+<main class="form-container">
+
+    <div class="page-heading">
+        <p class="eyebrow">STEP 01 — FINANCIAL ASSESSMENT</p>
+        <h1>Let's understand <span>your finances.</span></h1>
+        <p>Provide your current monthly financial information to get started.</p>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" style="width: 33%;"></div>
+    </div>
+    <p class="progress-label">Step 1 of 3 · Your financial information</p>
+
+    {% if error %}
+        <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" class="finance-form">
+
+        <section class="form-card">
+            <div class="form-section-heading">
+                <span class="section-icon">💰</span>
+                <div>
+                    <h2>Monthly Income</h2>
+                    <p>Your total income received every month.</p>
+                </div>
+            </div>
+
+            <label for="income">Total monthly income (RM) *</label>
+            <input type="number" id="income" name="income"
+                   min="0.01" step="0.01" placeholder="e.g. 2500"
+                   required>
+        </section>
+
+        <section class="form-card">
+            <div class="form-section-heading">
+                <span class="section-icon">🧾</span>
+                <div>
+                    <h2>Monthly Expenses</h2>
+                    <p>Estimate your regular monthly spending.</p>
+                </div>
+            </div>
+
+            <label for="needs">Needs / Essential expenses (RM)</label>
+            <small>Rent, groceries, transportation, bills and other necessities.</small>
+            <input type="number" id="needs" name="needs"
+                   min="0" step="0.01" placeholder="e.g. 1000">
+
+            <label for="wants">Wants / Non-essential expenses (RM)</label>
+            <small>Shopping, entertainment, dining out and leisure.</small>
+            <input type="number" id="wants" name="wants"
+                   min="0" step="0.01" placeholder="e.g. 350">
+
+            <label for="debt">Monthly debt repayments (RM)</label>
+            <small>Loans, credit cards and other existing debt repayments.</small>
+            <input type="number" id="debt" name="debt"
+                   min="0" step="0.01" placeholder="e.g. 250">
+        </section>
+
+        <section class="form-card">
+            <div class="form-section-heading">
+                <span class="section-icon">🐷</span>
+                <div>
+                    <h2>Savings</h2>
+                    <p>Tell us about your current savings position.</p>
+                </div>
+            </div>
+
+            <label for="current_savings">Current total savings (RM)</label>
+            <input type="number" id="current_savings" name="current_savings"
+                   min="0" step="0.01" placeholder="e.g. 2000">
+
+            <label for="monthly_savings">Monthly savings contribution (RM)</label>
+            <input type="number" id="monthly_savings" name="monthly_savings"
+                   min="0" step="0.01" placeholder="e.g. 200">
+        </section>
+
+        <div class="privacy-note">
+            🔒 Your information is used for this assessment session only.
+            FINPLAN does not require an account.
+        </div>
+
+        <button type="submit" class="primary-button form-submit">
+            Continue to Financial Concern <span>→</span>
+        </button>
+
+    </form>
+</main>
+
+</body>
+</html>

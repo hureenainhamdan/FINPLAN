@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Concern | FINPLAN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="app-page">
+
+<nav class="navbar">
+    <a href="{{ url_for('home') }}" class="logo">FIN<span>PLAN.</span></a>
+    <div class="nav-label">PERSONAL FINANCIAL ASSISTANT</div>
+</nav>
+
+<main class="form-container">
+
+    <div class="page-heading">
+        <p class="eyebrow">STEP 02 — YOUR FINANCIAL CONCERN</p>
+        <h1>What would you like <span>help with?</span></h1>
+        <p>Choose the financial situation you want FINPLAN to assess.</p>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" style="width: 66%;"></div>
+    </div>
+    <p class="progress-label">Step 2 of 3 · Select your concern</p>
+
+    {% if error %}
+        <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" class="finance-form" id="concernForm">
+
+        <section class="concern-options">
+
+            <label class="concern-option">
+                <input type="radio" name="concern" value="purchase" required>
+                <span class="concern-emoji">🛍️</span>
+                <span class="concern-text">
+                    <strong>Purchase Decision</strong>
+                    <small>Can I afford to buy something?</small>
+                </span>
+                <span class="option-check">✓</span>
+            </label>
+
+            <label class="concern-option">
+                <input type="radio" name="concern" value="savings">
+                <span class="concern-emoji">🎯</span>
+                <span class="concern-text">
+                    <strong>Savings Goal</strong>
+                    <small>Can I achieve my savings target?</small>
+                </span>
+                <span class="option-check">✓</span>
+            </label>
+
+            <label class="concern-option">
+                <input type="radio" name="concern" value="debt">
+                <span class="concern-emoji">💳</span>
+                <span class="concern-text">
+                    <strong>Debt Decision</strong>
+                    <small>Can I afford another commitment?</small>
+                </span>
+                <span class="option-check">✓</span>
+            </label>
+
+            <label class="concern-option">
+                <input type="radio" name="concern" value="budget">
+                <span class="concern-emoji">📊</span>
+                <span class="concern-text">
+                    <strong>Budget Assessment</strong>
+                    <small>How healthy is my current budget?</small>
+                </span>
+                <span class="option-check">✓</span>
+            </label>
+
+        </section>
+
+        <section class="form-card dynamic-fields" id="purchaseFields">
+            <h2>Purchase Details</h2>
+            <p>Tell us the price of the item you are considering.</p>
+            <label for="purchase_price">Purchase price (RM) *</label>
+            <input type="number" id="purchase_price" name="purchase_price"
+                   min="0.01" step="0.01" placeholder="e.g. 3000">
+        </section>
+
+        <section class="form-card dynamic-fields" id="savingsFields">
+            <h2>Your Savings Goal</h2>
+            <p>Set your target and the time you have to achieve it.</p>
+            <label for="goal_amount">Target savings amount (RM) *</label>
+            <input type="number" id="goal_amount" name="goal_amount"
+                   min="0.01" step="0.01" placeholder="e.g. 5000">
+
+            <label for="goal_duration">Duration (months) *</label>
+            <input type="number" id="goal_duration" name="goal_duration"
+                   min="1" step="1" placeholder="e.g. 12">
+        </section>
+
+        <section class="form-card dynamic-fields" id="debtFields">
+            <h2>Additional Debt Commitment</h2>
+            <p>Enter the estimated new monthly repayment.</p>
+            <label for="new_debt">Additional monthly repayment (RM) *</label>
+            <input type="number" id="new_debt" name="new_debt"
+                   min="0.01" step="0.01" placeholder="e.g. 300">
+        </section>
+
+        <section class="form-card">
+            <h2>Anything else? <span class="optional-label">Optional</span></h2>
+            <p>Describe your concern in your own words.</p>
+            <textarea name="question" rows="4"
+                      placeholder="e.g. I'm planning to buy a laptop for my studies..."></textarea>
+        </section>
+
+        <button type="submit" class="primary-button form-submit">
+            Analyse My Financial Situation <span>→</span>
+        </button>
+
+        <a href="{{ url_for('financial_info') }}" class="back-link">
+            ← Back to financial information
+        </a>
+
+    </form>
+</main>
+
+<script>
+const radios = document.querySelectorAll('input[name="concern"]');
+
+const fieldSections = {
+    purchase: document.getElementById('purchaseFields'),
+    savings: document.getElementById('savingsFields'),
+    debt: document.getElementById('debtFields')
+};
+
+const requiredFields = {
+    purchase: ['purchase_price'],
+    savings: ['goal_amount', 'goal_duration'],
+    debt: ['new_debt']
+};
+
+function updateConcernFields() {
+    const selected = document.querySelector('input[name="concern"]:checked');
+    const value = selected ? selected.value : '';
+
+    Object.entries(fieldSections).forEach(([key, section]) => {
+        section.style.display = key === value ? 'block' : 'none';
+
+        section.querySelectorAll('input').forEach(input => {
+            input.required = key === value &&
+                requiredFields[key].includes(input.name);
+        });
+    });
+}
+
+radios.forEach(radio => {
+    radio.addEventListener('change', updateConcernFields);
+});
+
+updateConcernFields();
+</script>
+
+</body>
+</html>

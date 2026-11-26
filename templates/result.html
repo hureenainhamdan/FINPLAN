@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Result | FINPLAN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="app-page">
+
+<nav class="navbar">
+    <a href="{{ url_for('home') }}" class="logo">FIN<span>PLAN.</span></a>
+    <div class="nav-label">PERSONAL FINANCIAL ASSISTANT</div>
+</nav>
+
+<main class="form-container result-container">
+
+    <div class="page-heading">
+        <p class="eyebrow">STEP 03 — ASSESSMENT COMPLETE</p>
+        <h1>Your financial <span>insights.</span></h1>
+        <p>Here's what FINPLAN found based on the information you provided.</p>
+    </div>
+
+    <div class="recommendation-card">
+        <span class="result-label">FINPLAN'S RECOMMENDATION</span>
+        <h2>{{ recommendation }}</h2>
+        <p>{{ explanation }}</p>
+        <div class="recommendation-tag">Based on your submitted information</div>
+    </div>
+
+    <section class="result-section">
+        <div class="result-heading">
+            <div>
+                <p class="eyebrow">YOUR FINANCIAL OVERVIEW</p>
+                <h2>Financial indicators</h2>
+            </div>
+            <span class="result-icon">📈</span>
+        </div>
+
+        <div class="metric-grid">
+            <div class="metric-card">
+                <small>Remaining Monthly Balance</small>
+                <strong>RM{{ "{:,.2f}".format(metrics.remaining_balance) }}</strong>
+                <span>{{ metrics.budget_status }}</span>
+            </div>
+
+            <div class="metric-card">
+                <small>Savings Rate</small>
+                <strong>{{ "%.1f"|format(metrics.savings_rate) }}%</strong>
+                <span>{{ metrics.savings_status }}</span>
+            </div>
+
+            <div class="metric-card">
+                <small>Debt-to-Income Ratio</small>
+                <strong>{{ "%.1f"|format(metrics.debt_ratio) }}%</strong>
+                <span>{{ metrics.debt_status }}</span>
+            </div>
+
+            <div class="metric-card">
+                <small>Emergency Fund Coverage</small>
+                <strong>{{ "%.1f"|format(metrics.emergency_fund) }} months</strong>
+                <span>{{ metrics.emergency_status }}</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="result-section">
+        <div class="result-heading">
+            <div>
+                <p class="eyebrow">YOUR NEXT MOVE</p>
+                <h2>Recommended actions</h2>
+            </div>
+            <span class="result-icon">✨</span>
+        </div>
+
+        <div class="action-list">
+            {% for step in next_steps %}
+                <div class="action-item">
+                    <span class="action-check">✓</span>
+                    <p>{{ step }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <div class="method-note">
+        <strong>How was this result generated?</strong>
+        <p>
+            FINPLAN currently uses preliminary financial calculations
+            and predefined rule-based conditions. This prototype provides
+            decision support, not a guarantee of financial outcomes.
+        </p>
+    </div>
+
+    <div class="result-buttons">
+        <a href="{{ url_for('summary') }}" class="primary-button">
+            View Assessment Summary <span>→</span>
+        </a>
+        <a href="{{ url_for('restart') }}" class="secondary-button">
+            Start New Assessment
+        </a>
+    </div>
+
+</main>
+
+</body>
+</html>
