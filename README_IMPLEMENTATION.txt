@@ -1,86 +1,58 @@
-FINPLAN EXPERT SYSTEM - IMPLEMENTATION NOTES
+FINPLAN EXPERT SYSTEM - UPDATED IMPLEMENTATION
 
-FILES
-- app.py: Flask routes and connects the website to the reasoning engine.
-- calculations.py: financial formulas.
-- knowledge_base.py: fact labels F1-F57 and IF-THEN rules.
-- inference_engine.py: generic Forward Chaining and Backward Chaining for savings goals.
+WHAT WAS UPDATED
+- knowledge_base.py now contains all 120 report rules (R1-R120), with unique IDs.
+- Original antecedents and conclusions are retained, including overlapping rules.
+- RULE_VALIDATION_NOTES documents source-level conflicts/overlaps instead of silently
+  deleting or rewriting the rules.
+- inference_engine.py records every satisfied rule once, even if another rule has
+  already inferred the same conclusion. This gives a more complete explanation trace.
+- result.html displays the number of rules in the knowledge base, fired rules, and
+  known validation notes.
+- simulator.html reuses the same full knowledge base for every what-if evaluation.
 
-INSTALL / RUN
-1. Put app.py, calculations.py, knowledge_base.py and inference_engine.py in the same
-   FINPLAN root folder.
-2. Keep your existing templates/ and static/ folders.
-3. Install requirements if needed:
+PROJECT STRUCTURE
+- app.py: Flask routes and integration of input, calculations and inference.
+- calculations.py: monthly financial calculations.
+- knowledge_base.py: F1-F57 labels and production rules R1-R120.
+- inference_engine.py: forward chaining and backward chaining for savings goals.
+- templates/: FINPLAN pages (landing, input, concern, result, simulator, summary).
+- static/: existing CSS, JavaScript and image assets.
+
+INSTALL / RUN (Mac or Windows)
+1. Open a terminal in the FINPLAN project folder.
+2. Optional: create a virtual environment:
+      python3 -m venv .venv       (Mac)
+      py -m venv .venv            (Windows)
+3. Activate it:
+      source .venv/bin/activate   (Mac)
+      .venv\Scripts\activate     (Windows)
+4. Install dependencies:
       python -m pip install -r requirements.txt
-4. Run:
+5. Run:
       python app.py
-5. Open:
-      http://127.0.0.1:5000
+6. Open http://127.0.0.1:5000
 
-IMPORTANT TEMPLATE UPDATE
-The updated app.py sends these extra variables to result.html:
-- facts: all facts in working memory after inference
-- initial_facts: facts generated directly from user input/calculations
-- fired_rules: IDs of production rules that fired
-- rule_explanations: explanation and conditions for each fired rule
-- goal_result: backward-chaining result for savings-goal questions
+RULE BEHAVIOUR
+All 120 rules are implemented in the knowledge base. Not all 120 are expected to
+fire for every user. A rule fires only when all its antecedent facts are present.
+The result page shows which rules fired for the current assessment.
 
-To display the reasoning trace, add the optional block below to result.html
-where you want the expert-system explanation to appear:
+SOURCE VALIDATION NOTES
+- R16 and R17 have identical antecedents but different conclusions in the report;
+  both are preserved and both can fire. This can infer both F36 and F37.
+- R41 and R42 also share antecedents but infer different advice facts; both remain.
+- R2-R5 overlap in existing-debt detection; all are retained.
+- R15 and R106 overlap in their conclusion; both are retained.
+Confirm these source-level overlaps with the lecturer before making any academic
+claim that the source rule set is contradiction-free.
 
-<section class="form-card">
-  <h2>How FINPLAN reached this result</h2>
-  <h3>Initial facts</h3>
-  <ul>
-    {% for fact in initial_facts %}
-      <li><strong>{{ fact.id }}</strong> — {{ fact.label }}</li>
-    {% endfor %}
-  </ul>
-
-  <h3>Rules fired</h3>
-  {% if rule_explanations %}
-    <ol>
-      {% for rule in rule_explanations %}
-        <li>
-          <strong>{{ rule.id }}</strong>:
-          {{ rule.explanation }}
-          <small>Inferred {{ rule.conclusion }} from {{ rule.conditions|join(", ") }}</small>
-        </li>
-      {% endfor %}
-    </ol>
-  {% else %}
-    <p>No production rule was triggered by the current facts.</p>
-  {% endif %}
-
-  <h3>Final working memory</h3>
-  <ul>
-    {% for fact in facts %}
-      <li><strong>{{ fact.id }}</strong> — {{ fact.label }}</li>
-    {% endfor %}
-  </ul>
-
-  {% if goal_result %}
-    <h3>Backward-chaining goal test</h3>
-    <p>{{ goal_result.goal }}. Required monthly saving:
-       RM{{ "%.2f"|format(goal_result.required_monthly) }}</p>
-    <ul>
-      {% for step in goal_result.trace %}
-        <li>{{ step }}</li>
-      {% endfor %}
-    </ul>
-  {% endif %}
-</section>
-
-NOTES / SCOPE
-- This implementation includes the report's F1-F57 fact vocabulary and a normalized
-  operational subset of the production rules. The draft report contains duplicate and
-  conflicting rules, so it is not safe to execute every printed rule blindly.
-- In particular, the report's R16/R17 and some repeated rules have overlapping
-  conditions with different conclusions. Review and reconcile the full rule table before
-  describing the code as a literal implementation of all R1-R120.
-- Forward chaining is used for general financial assessment.
-- Backward chaining is used for savings-goal feasibility.
-- Fuzzy Logic is not included in this implementation because the report's described
-  inference strategy specifies forward and backward chaining.
-- Financial thresholds are simplified educational references, not personalized
-  professional financial advice.
+SYSTEM SCOPE
+- One-off assessment; no user login, profile, persistent financial history or tracker.
+- Forward chaining handles general financial evaluation.
+- Backward chaining checks savings-goal feasibility.
+- What-if simulation recalculates the same metrics and runs the same R1-R120 rules;
+  simulated values are temporary and are not saved as transactions.
+- Fuzzy Logic and machine learning are not part of this implementation.
+- Thresholds are simplified educational references, not personalized professional
+  financial advice.

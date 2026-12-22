@@ -3,7 +3,7 @@ import os
 
 from calculations import calculate_financial_metrics
 from inference_engine import forward_chain, backward_chain_goal, fact_details
-from knowledge_base import FACT_LABELS
+from knowledge_base import FACT_LABELS, RULES, RULE_VALIDATION_NOTES
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "finplan-development-key")
@@ -140,6 +140,8 @@ def evaluate(finance, assessment):
         "recommendation": recommendation,
         "explanation": explanation,
         "next_steps": next_steps,
+        "knowledge_base_rule_count": len(RULES),
+        "rule_validation_notes": RULE_VALIDATION_NOTES,
     }
 
 

@@ -1,8 +1,8 @@
-"""FINPLAN facts and production rules.
+"""FINPLAN facts and all 120 production rules from the project report.
 
-Fact IDs F1-F57 follow the FINPLAN report's terminology.
-The rules below implement the report's main reasoning areas while avoiding
-contradictory/duplicated rule outcomes in the draft rule list.
+Rule IDs and antecedents/consequents are retained from the report. Known
+source-level overlaps are documented in RULE_VALIDATION_NOTES below; they are
+not silently removed or rewritten.
 """
 
 FACT_LABELS = {
@@ -157,5 +157,48 @@ RULES = [
     ("R110", ["F1", "F25", "F44"], "F52", "High debt risk and insufficient emergency savings call for debt management."),
     ("R111", ["F1", "F25", "F44"], "F54", "High debt risk and insufficient emergency savings call for building a reserve."),
     ("R112", ["F1", "F24", "F19"], "F52", "Moderate debt risk with a deficit requires debt-management attention."),
-    ("R113", ["F1", "F30", "F44"], "F51", "High needs spending and insufficient emergency savings call for reviewing spending.")
+    ("R113", ["F1", "F30", "F44"], "F51", "High needs spending and insufficient emergency savings call for reviewing spending."),
+
+    # Rules transcribed from the report that were absent from the earlier 91-rule build.
+    ("R3", ["F1", "F5", "F20"], "F56", "Income is positive, debt commitments are recorded, and DTI is at most 30%; classify existing debt."),
+    ("R4", ["F1", "F5", "F21"], "F56", "Income is positive, debt commitments are recorded, and DTI is 31% to 40%; classify existing debt."),
+    ("R5", ["F1", "F5", "F22"], "F56", "Income is positive, debt commitments are recorded, and DTI exceeds 40%; classify existing debt."),
+    ("R16", ["F1", "F30", "F31"], "F36", "Needs and wants both exceed their reference ratios; the report concludes needs are too high."),
+    ("R17", ["F1", "F30", "F31"], "F37", "Needs and wants both exceed their reference ratios; the report also concludes wants are too high."),
+    ("R18", ["F1", "F29", "F31"], "F37", "Needs are within 50% while wants exceed 30%."),
+    ("R19", ["F1", "F30", "F34"], "F36", "Needs exceed 50% and the savings rate is below 10%."),
+    ("R20", ["F1", "F31", "F34"], "F37", "Wants exceed 30% and the savings rate is below 10%."),
+    ("R36", ["F1", "F19", "F44"], "F54", "A budget deficit and insufficient emergency fund require building emergency savings."),
+    ("R46", ["F1", "F17", "F23", "F46"], "F26", "Optimal budget, low debt risk and strong emergency savings indicate good financial health."),
+    ("R47", ["F1", "F17", "F23", "F45"], "F26", "Optimal budget, low debt risk and sufficient emergency savings indicate good financial health."),
+    ("R49", ["F1", "F17", "F24", "F45"], "F27", "Optimal budget with moderate debt risk and sufficient emergency savings indicates moderate health."),
+    ("R50", ["F1", "F17", "F25"], "F27", "Optimal budget with high debt risk is classified as moderate financial health in the report."),
+    ("R52", ["F1", "F18", "F23", "F46"], "F26", "Balanced budget, low debt risk and strong emergency savings indicate good financial health."),
+    ("R54", ["F1", "F18", "F24", "F45"], "F27", "Balanced budget, moderate debt risk and sufficient emergency savings indicate moderate health."),
+    ("R55", ["F1", "F18", "F24", "F44"], "F27", "Balanced budget, moderate debt risk and insufficient emergency savings indicate moderate health."),
+    ("R56", ["F1", "F18", "F25", "F45"], "F27", "Balanced budget, high debt risk and sufficient emergency savings indicate moderate health."),
+    ("R58", ["F1", "F19", "F23", "F45"], "F27", "Budget deficit with low debt risk and sufficient emergency savings indicates moderate health."),
+    ("R60", ["F1", "F19", "F24", "F45"], "F27", "Budget deficit with moderate debt risk and sufficient emergency savings indicates moderate health."),
+    ("R61", ["F1", "F19", "F24", "F44"], "F28", "Budget deficit, moderate debt risk and insufficient emergency savings indicate critical health."),
+    ("R71", ["F1", "F8", "F15", "F34"], "F53", "A zero balance and savings rate below 10% under budget focus suggest boosting savings."),
+    ("R72", ["F1", "F8", "F14", "F34"], "F53", "A positive balance and savings rate below 10% under budget focus suggest boosting savings."),
+    ("R114", ["F1", "F8", "F35", "F44"], "F54", "A well-balanced allocation with insufficient emergency savings requires building a reserve."),
+    ("R115", ["F1", "F9", "F40", "F45"], "F49", "Good savings and a sufficient emergency fund support a positive savings assessment."),
+    ("R116", ["F1", "F10", "F24", "F19"], "F50", "Moderate debt risk combined with a deficit makes the debt decision risky."),
+    ("R117", ["F1", "F11", "F47", "F24"], "F55", "Even when the cost fits the balance, moderate debt risk suggests delaying or adjusting the decision."),
+    ("R118", ["F1", "F12", "F47", "F44"], "F54", "A custom question, affordable cost and insufficient emergency fund call for building a reserve."),
+    ("R119", ["F1", "F12", "F48"], "F50", "A custom-question decision that exceeds the available balance is unaffordable or risky."),
+    ("R120", ["F1", "F13", "F28"], "F52", "Without a custom question, critical financial health still requires debt-management advice."),
+
 ]
+
+
+RULE_VALIDATION_NOTES = [
+    {"rules": ["R16", "R17"], "issue": "The report gives identical antecedents but different conclusions (F36 and F37). Both are retained and may both fire; confirm intended priority with the lecturer."},
+    {"rules": ["R41", "R42"], "issue": "The report gives identical antecedents but two advice conclusions. Both are retained."},
+    {"rules": ["R2", "R3", "R4", "R5"], "issue": "Existing-debt detection overlaps. R2 is the general debt-expense rule; R3-R5 add DTI-specific versions."},
+    {"rules": ["R15", "R106"], "issue": "Both infer well-balanced allocation at zero unallocated balance; retained as written."},
+]
+
+# Keep rule evaluation and display in report order (R1 ... R120).
+RULES.sort(key=lambda rule: int(rule[0][1:]))
