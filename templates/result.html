@@ -1,108 +1,30 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assessment Result | FINPLAN</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body class="app-page">
-
-<nav class="navbar">
-    <a href="{{ url_for('home') }}" class="logo">FIN<span>PLAN.</span></a>
-    <div class="nav-label">PERSONAL FINANCIAL ASSISTANT</div>
-</nav>
-
-<main class="form-container result-container">
-
-    <div class="page-heading">
-        <p class="eyebrow">STEP 03 — ASSESSMENT COMPLETE</p>
-        <h1>Your financial <span>insights.</span></h1>
-        <p>Here's what FINPLAN found based on the information you provided.</p>
-    </div>
-
-    <div class="recommendation-card">
-        <span class="result-label">FINPLAN'S RECOMMENDATION</span>
-        <h2>{{ recommendation }}</h2>
-        <p>{{ explanation }}</p>
-        <div class="recommendation-tag">Based on your submitted information</div>
-    </div>
-
-    <section class="result-section">
-        <div class="result-heading">
-            <div>
-                <p class="eyebrow">YOUR FINANCIAL OVERVIEW</p>
-                <h2>Financial indicators</h2>
-            </div>
-            <span class="result-icon">📈</span>
-        </div>
-
-        <div class="metric-grid">
-            <div class="metric-card">
-                <small>Remaining Monthly Balance</small>
-                <strong>RM{{ "{:,.2f}".format(metrics.remaining_balance) }}</strong>
-                <span>{{ metrics.budget_status }}</span>
-            </div>
-
-            <div class="metric-card">
-                <small>Savings Rate</small>
-                <strong>{{ "%.1f"|format(metrics.savings_rate) }}%</strong>
-                <span>{{ metrics.savings_status }}</span>
-            </div>
-
-            <div class="metric-card">
-                <small>Debt-to-Income Ratio</small>
-                <strong>{{ "%.1f"|format(metrics.debt_ratio) }}%</strong>
-                <span>{{ metrics.debt_status }}</span>
-            </div>
-
-            <div class="metric-card">
-                <small>Emergency Fund Coverage</small>
-                <strong>{{ "%.1f"|format(metrics.emergency_fund) }} months</strong>
-                <span>{{ metrics.emergency_status }}</span>
-            </div>
-        </div>
-    </section>
-
-    <section class="result-section">
-        <div class="result-heading">
-            <div>
-                <p class="eyebrow">YOUR NEXT MOVE</p>
-                <h2>Recommended actions</h2>
-            </div>
-            <span class="result-icon">✨</span>
-        </div>
-
-        <div class="action-list">
-            {% for step in next_steps %}
-                <div class="action-item">
-                    <span class="action-check">✓</span>
-                    <p>{{ step }}</p>
-                </div>
-            {% endfor %}
-        </div>
-    </section>
-
-    <div class="method-note">
-        <strong>How was this result generated?</strong>
-        <p>
-            FINPLAN currently uses preliminary financial calculations
-            and predefined rule-based conditions. This prototype provides
-            decision support, not a guarantee of financial outcomes.
-        </p>
-    </div>
-
-    <div class="result-buttons">
-        <a href="{{ url_for('summary') }}" class="primary-button">
-            View Assessment Summary <span>→</span>
-        </a>
-        <a href="{{ url_for('restart') }}" class="secondary-button">
-            Start New Assessment
-        </a>
-    </div>
-
-</main>
-
-</body>
-</html>
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">FINANCIAL ASSESSMENT</p><h1>Your financial health overview</h1><p>FINPLAN has evaluated your information using its financial calculations and knowledge base.</p></section>
+<section class="recommendation-card">
+  <p class="eyebrow">FINPLAN RECOMMENDATION</p><h2>{{ recommendation }}</h2><p>{{ explanation }}</p>
+  <ul>{% for step in next_steps %}<li>{{ step }}</li>{% endfor %}</ul>
+</section>
+<section class="section-block"><div class="section-heading"><div><p class="eyebrow">01 / FINANCIAL HEALTH</p><h2>Assessment dashboard</h2></div><span class="status-pill">{{ metrics.budget_status }}</span></div>
+  <div class="metric-grid">
+    <article class="metric-card"><span>Monthly income</span><strong>RM{{ "{:,.2f}".format(metrics.income) }}</strong></article>
+    <article class="metric-card"><span>Total expenses</span><strong>RM{{ "{:,.2f}".format(metrics.total_expenses) }}</strong></article>
+    <article class="metric-card"><span>Remaining balance</span><strong class="{{ 'negative' if metrics.remaining_balance < 0 else 'positive' }}">RM{{ "{:,.2f}".format(metrics.remaining_balance) }}</strong></article>
+    <article class="metric-card"><span>Savings rate</span><strong>{{ "%.1f"|format(metrics.savings_rate) }}%</strong><small>{{ metrics.savings_status }}</small></article>
+    <article class="metric-card"><span>Debt-to-income</span><strong>{{ "%.1f"|format(metrics.debt_ratio) }}%</strong><small>{{ metrics.debt_status }} risk band</small></article>
+    <article class="metric-card"><span>Emergency fund</span><strong>{{ "%.1f"|format(metrics.emergency_fund) }} months</strong><small>{{ metrics.emergency_status }}</small></article>
+  </div>
+  <div class="analysis-grid">
+    <article class="panel"><h3>Monthly income allocation</h3><div class="bar-row"><span>Needs</span><div class="bar-track"><i style="width:{{ [metrics.needs_ratio,100]|min }}%"></i></div><b>{{ "%.1f"|format(metrics.needs_ratio) }}%</b></div><div class="bar-row"><span>Wants</span><div class="bar-track"><i style="width:{{ [metrics.wants_ratio,100]|min }}%"></i></div><b>{{ "%.1f"|format(metrics.wants_ratio) }}%</b></div><div class="bar-row"><span>Debt</span><div class="bar-track"><i style="width:{{ [metrics.debt_ratio,100]|min }}%"></i></div><b>{{ "%.1f"|format(metrics.debt_ratio) }}%</b></div><div class="bar-row"><span>Savings</span><div class="bar-track"><i style="width:{{ [metrics.savings_rate,100]|min }}%"></i></div><b>{{ "%.1f"|format(metrics.savings_rate) }}%</b></div></article>
+    <article class="panel"><h3>Budget reference</h3><p>FINPLAN uses a simplified 50/30/20 reference:</p><ul><li>Needs: up to 50%</li><li>Wants: up to 30%</li><li>Savings: around 20%</li></ul><p class="muted">These are educational reference points, not universal financial rules.</p></article>
+  </div>
+</section>
+<section class="section-block"><div class="section-heading"><div><p class="eyebrow">02 / EXPLAINABLE REASONING</p><h2>How FINPLAN reached its conclusion</h2></div></div>
+  {% if goal_result %}<article class="panel"><h3>Backward-chaining goal check</h3><p>{{ goal_result.explanation }}</p><p><strong>Required monthly saving:</strong> RM{{ "{:,.2f}".format(goal_result.required_monthly) }}</p><ol>{% for item in goal_result.trace %}<li>{{ item }}</li>{% endfor %}</ol></article>{% endif %}
+  <div class="reasoning-grid"><article class="panel"><h3>Initial facts ({{ initial_facts|length }})</h3><p class="muted">Facts created from the user's inputs and calculated metrics.</p><div class="fact-list">{% for fact in initial_facts %}<div><code>{{ fact.id }}</code><span>{{ fact.label }}</span></div>{% endfor %}</div></article>
+  <article class="panel"><h3>Inferred facts ({{ facts|length }})</h3><p class="muted">Working memory after forward chaining.</p><div class="fact-list">{% for fact in facts %}<div><code>{{ fact.id }}</code><span>{{ fact.label }}</span></div>{% endfor %}</div></article></div>
+  <article class="panel rule-panel"><h3>Fired production rules ({{ fired_rules|length }})</h3>{% if rule_explanations %}{% for rule in rule_explanations %}<div class="rule-item"><div><code>{{ rule.id }}</code><strong>{{ rule.conditions|join(' AND ') }} → {{ rule.conclusion }}</strong></div><p>{{ rule.explanation }}</p></div>{% endfor %}{% else %}<p>No production rule was triggered by the current facts. The displayed metrics are still available for review.</p>{% endif %}</article>
+</section>
+<section class="action-row"><a class="button button-primary" href="{{ url_for('simulate') }}">Explore what-if scenarios</a><a class="button button-secondary" href="{{ url_for('summary') }}">View summary</a><a class="text-link" href="{{ url_for('restart') }}">Start a new assessment</a></section>
+<p class="disclaimer">FINPLAN provides educational decision support based on simplified rules. It is not a substitute for professional financial advice.</p>
+{% endblock %}

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}FINPLAN | Personal Financial Assistant{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/advanced-features.css') }}">
+  <style>
+    body{margin:0;background:#f7f8f5;color:#24352b;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}.site-nav{padding:1rem max(5vw,20px);display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid #e7ebe6}.brand{font-weight:800;letter-spacing:.12em;color:#355e49;text-decoration:none}.nav-note{font-size:.82rem;color:#78847b}.container{width:min(1100px,90%);margin:0 auto 4rem}.page-heading{padding-top:1.8rem}.page-heading h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:.3rem 0}.recommendation-card,.panel,.metric-card{box-shadow:0 8px 24px rgba(35,55,42,.035)}.recommendation-card h2{margin:.3rem 0}.recommendation-card ul{padding-left:1.2rem}.action-row{margin:2rem 0}.section-block h2{margin:.2rem 0 1rem}.panel h3{margin-top:0}.button{font-weight:650}.disclaimer{border-top:1px solid #e5eae4;padding-top:1rem}
+  </style>
+</head>
+<body><nav class="site-nav"><a class="brand" href="{{ url_for('home') }}">FINPLAN</a><span class="nav-note">PERSONAL FINANCIAL ASSISTANT · NO ACCOUNT REQUIRED</span></nav><main class="container">{% block content %}{% endblock %}</main></body>
+</html>
